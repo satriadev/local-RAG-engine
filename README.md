@@ -98,8 +98,8 @@ Buka `http://localhost:5173` di *browser* untuk mulai mengunggah dokumen dan mel
 
 ## Roadmap Pengembangan
 
-* [x] **Fase 1 (MVP):** *Ingestion* file `.md`/`.txt`, *chunking*, *embedding* lokal, dan pencarian vektor *Top-K*.
-* [x] **Fase 2 (Chat & Streaming):** Integrasi *streaming* jawaban LLM + tampilan kartu sitasi di Vue.
+* [] **Fase 1 (MVP):** *Ingestion* file `.md`/`.txt`, *chunking*, *embedding* lokal, dan pencarian vektor *Top-K*.
+* [] **Fase 2 (Chat & Streaming):** Integrasi *streaming* jawaban LLM + tampilan kartu sitasi di Vue.
 * [ ] **Fase 3 (Observability):** *Chunk Inspector Modal*, visualisasi skor kemiripan, dan filter koleksi dokumen.
 * [ ] **Fase 4 (Advanced Retrieval):** Dukungan PDF kompleks, *hybrid search* (BM25 + Vector), dan *reranking*.
 
@@ -107,4 +107,4 @@ Buka `http://localhost:5173` di *browser* untuk mulai mengunggah dokumen dan mel
 
 ## Lisensi
 
-Dirilis di bawah lisensi MIT. Silakan gunakan dan modifikasi untuk keperluan pembelajaran maupun portofolio rekayasa perangkat lunak dan AI.
+Dirilis di bawah lisensi Apache 2.0. 

@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org",
+  "$id": "https://example.com",
+  "title": "RAG Core Data Contracts",
+  "$defs": {
+    "Document": {
+      "type": "object",
+      "required": ["id", "filename", "checksum", "status", "created_at"],
+      "properties": {
+        "id": { "type": "string" },
+        "filename": { "type": "string" },
+        "checksum": { "type": "string" },
+        "status": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "Chunk": {
+      "type": "object",
+      "required": ["id", "doc_id", "chunk_index", "content", "start_offset", "end_offset"],
+      "properties": {
+        "id": { "type": "string" },
+        "doc_id": { "type": "string" },
+        "chunk_index": { "type": "integer", "minimum": 0 },
+        "content": { "type": "string" },
+        "start_offset": { "type": "integer", "minimum": 0 },
+        "end_offset": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "Citation": {
+      "type": "object",
+      "required": ["document_id", "chunk_id", "snippet", "score"],
+      "properties": {
+        "document_id": { "type": "string" },
+        "chunk_id": { "type": "string" },
+        "snippet": { "type": "string" },
+        "score": { "type": "number" }
+      }
+    },
+    "QueryRequest": {
+      "type": "object",
+      "required": ["query"],
+      "properties": {
+        "query": { "type": "string" },
+        "top_k": { "type": "integer", "minimum": 1, "default": 5 }
+      }
+    },
+    "QueryResponse": {
+      "type": "object",
+      "required": ["answer", "citations"],
+      "properties": {
+        "answer": { "type": "string" },
+        "citations": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Citation" }
+        }
+      }
+    }
+  }
+}
